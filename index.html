@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ✅ Balises essentielles -->
+  <meta name="description" content="Cahier des charges complet pour l'application de gestion de salon de coiffure ND COLOR. Projet pédagogique du Titre Professionnel Développeur Web et Web Mobile.">
+  <meta name="keywords" content="cahier des charges, application, salon de coiffure, gestion, ND COLOR, développement web, projet pédagogique, Bootstrap 5, JavaScript, HTML5, CSS3">
+  <meta name="author" content="Jean-Claude Lugo - MODE 83">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="language" content="fr">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="copyright" content="© 2025 MODE 83 - Jean-Claude Lugo">
+
+  <!-- ✅ Open Graph (partage Facebook, LinkedIn, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cahier des charges - Application de gestion salon de coiffure ND COLOR">
+  <meta property="og:description" content="Découvrez le cahier des charges complet de l'application ND COLOR, un projet de développement web complet pour la gestion de clientèle en salon de coiffure.">
+  <meta property="og:image" content="https://example.com/ndcolor-preview.jpg">
+  <meta property="og:url" content="https://example.com/ndcolor-cahier-des-charges.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="ND COLOR - Application de gestion salon de coiffure">
+
+  <!-- ✅ Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cahier des charges - Application de gestion salon de coiffure ND COLOR">
+  <meta name="twitter:description" content="Projet pédagogique complet en développement web - HTML, CSS, Bootstrap et JavaScript.">
+  <meta name="twitter:image" content="https://example.com/ndcolor-preview.jpg">
+  <meta name="twitter:creator" content="@mode83">
+
+  <!-- ✅ Données structurées JSON-LD (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Cahier des charges - Application de gestion salon de coiffure ND COLOR",
+    "author": {
+      "@type": "Person",
+      "name": "Jean-Claude Lugo"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MODE 83"
+    },
+    "description": "Cahier des charges détaillé pour le développement d'une application de gestion de salon de coiffure ND COLOR.",
+    "inLanguage": "fr-FR",
+    "datePublished": "2025-11-02",
+    "url": "https://example.com/ndcolor-cahier-des-charges.html",
+    "keywords": "cahier des charges, salon de coiffure, ND COLOR, application web, projet pédagogique, développement web"
+  }
+  </script>
+
+  <!-- ✅ Favicon -->
+  <link rel="icon" href="LOGO.png" type="image/png">
+  
+  <title>Cahier des charges - Application gestion salon de coiffure ND COLOR | MODE 83</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --secondary: #7c3aed;
+      --success: #059669;
+      --warning: #b45309;
+      --danger: #dc2626;
+      --info: #2563eb;
+      --dark: #111827;
+      --text-primary: #111827;
+      --text-secondary: #374151;
+      --text-muted: #4b5563;
+      --light: #f9fafb;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 2rem 0;
+    }
+    
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    
+    .header-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 4rem 3rem;
+      text-align: center;
+      position: relative;
+    }
+    
+    .header-banner h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .header-banner .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      font-weight: 300;
+    }
+
+    .badge {
+      font-size: 1.1rem;
+    }
+    
+    .content-wrapper {
+      padding: 4rem 4rem;
+    }
+    
+    .section-title {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-top: 3rem;
+      margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+    
+    .icon-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      font-size: 1.5rem;
+    }
+    
+    .card-custom {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .card-custom:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .card-header-custom {
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+      font-weight: 700;
+      color: var(--dark);
+      border-radius: 15px 15px 0 0 !important;
+      padding: 1.5rem 2rem;
+      border: none;
+    }
+    
+    .card-custom .card-body {
+      padding: 2.5rem 2.5rem;
+    }
+    
+    .badge-custom {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding: 2rem 0;
+      margin-left: 2rem;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.7rem;
+      top: 2rem;
+      width: 15px;
+      height: 15px;
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+    
+    .timeline-header {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .feature-list li {
+      padding: 1rem 0 1rem 2.5rem;
+      position: relative;
+    }
+    
+    .feature-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .tech-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      margin: 0.25rem;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    .tech-html { background: #c1351d; color: white; }
+    .tech-css { background: #264de4; color: white; }
+    .tech-js { background: #f0db4f; color: #111827; }
+    .tech-bootstrap { background: #7952b3; color: white; }
+    
+    .alert-custom {
+      border-radius: 15px;
+      border: none;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .difficulty-badge {
+      font-size: 1rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 700;
+    }
+    
+    .table-custom {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .table-custom thead {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+    
+    .table-custom th {
+      font-weight: 700;
+      padding: 1.25rem 1.5rem;
+      border: none;
+    }
+    
+    .table-custom td {
+      padding: 1.25rem 1.5rem;
+      vertical-align: middle;
+    }
+    
+    .highlight-box {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-left: 5px solid var(--warning);
+      padding: 2rem 2.5rem;
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+    
+    .highlight-box strong {
+      color: #78350f;
+    }
+
+    .row > .col-md-6 {
+      margin-bottom: 2rem;
+    }
+    
+    .text-warning-accessible {
+      color: var(--warning);
+    }
+    
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      
+      .main-container {
+        box-shadow: none;
+      }
+      
+      .card-custom {
+        page-break-inside: avoid;
+      }
+
+      #scrollTopBtn {
+        display: none;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
+      border-radius: 10px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.15);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg,
+        #4f46e5,
+        #7c3aed,
+        #059669,
+        #b45309,
+        #dc2626,
+        #2563eb
+      );
+      border-radius: 10px;
+      border: 3px solid #f3f4f6;
+      background-size: 300% 300%;
+      animation: scrollPulse 6s ease-in-out infinite;
+      transition: all 0.3s ease;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background-position: right center;
+      box-shadow: 0 0 10px rgba(79, 70, 229, 0.6),
+                  0 0 20px rgba(124, 58, 237, 0.4),
+                  0 0 30px rgba(37, 99, 235, 0.3);
+      transform: scale(1.1);
+    }
+    
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    
+    @keyframes scrollPulse {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes scrollGlow {
+      0% { box-shadow: 0 0 5px rgba(79,70,229,0.5); }
+      50% { box-shadow: 0 0 20px rgba(124,58,237,0.7); }
+      100% { box-shadow: 0 0 5px rgba(79,70,229,0.5); }
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      animation: scrollPulse 6s ease infinite, scrollGlow 3s ease-in-out infinite;
+    }
+    
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 9999;
+      background: linear-gradient(135deg,
+        #4f46e5,
+        #7c3aed,
+        #059669,
+        #b45309,
+        #dc2626,
+        #2563eb
+      );
+      background-size: 400% 400%;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      font-size: 1.8rem;
+      box-shadow: 0 0 15px rgba(79,70,229,0.6);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.4s ease;
+      animation: arrowGradient 6s ease-in-out infinite;
+    }
+    
+    #scrollTopBtn.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    #scrollTopBtn:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 25px rgba(124,58,237,0.7),
+                  0 0 45px rgba(37,99,235,0.6);
+    }
+    
+    @keyframes arrowGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes arrowPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(79,70,229,0.4); }
+      50% { box-shadow: 0 0 30px rgba(124,58,237,0.8); }
+    }
+    
+    @media (max-width: 768px) {
+      #scrollTopBtn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.4rem;
+        bottom: 20px;
+        right: 20px;
+      }
+
+      .content-wrapper {
+        padding: 2rem 1.5rem;
+      }
+
+      .header-banner {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    .logo-container {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      z-index: 10;
+    }
+    
+    .logo-mode83 {
+      width: 110px;
+      height: auto;
+      filter: drop-shadow(0 0 6px rgba(0,0,0,0.3));
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+    
+    .logo-mode83:hover {
+      transform: scale(1.08) rotate(-2deg);
+      filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+    }
+    
+    @media (max-width: 768px) {
+      .logo-mode83 {
+        width: 85px;
+      }
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: var(--secondary);
+    }
+
+    a:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    button:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Effets de survol */
+    #maquette img:hover {
+      transform: scale(1.7);
+      box-shadow: 0 0 40px rgba(255, 200, 255, 0.6);
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 768px) {
+      #maquette {
+        padding: 25px;
+      }
+      #maquette h2 {
+        font-size: 1.6rem;
+      }
+      #maquette p {
+        font-size: 1rem;
+      }
+      #maquette div {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <header class="header-banner" role="banner">
+      <div class="logo-container">
+        <img src="logo-mode-83.png" 
+             alt="Logo MODE 83 - Développeur d'applications web" 
+             class="logo-mode83"
+             width="110"
+             height="55">
+      </div>
+
+      <h1>📋 CAHIER DES CHARGES</h1>
+      <p class="subtitle">Application de gestion pour salon de coiffure</p>
+      <div class="mt-3">
+        <span class="badge bg-light text-dark">Projet pédagogique</span>
+        <span class="badge bg-light text-dark">Formation Développement Web et Web Mobile</span>
+      </div>
+    </header>
+
+    <main class="content-wrapper">
+      
+      <section aria-labelledby="context-title">
+        <h2 id="context-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">🎯</span>
+          Contexte et objectifs du projet
+        </h2>
+        
+        <article class="card-custom">
+          <header class="card-header-custom">
+            📝 Description du projet
+          </header>
+          <div class="card-body">
+            <p>Vous devez développer <strong>une application web complète de gestion de clientèle</strong> pour un salon de coiffure fictif nommé : <br> <strong>"ND COLOR"</strong>.</p>
+            
+            <h3 class="mt-4 mb-3 text-primary" style="font-size: 1.3rem;">🎯 À quoi sert cette application ?</h3>
+            <ul class="feature-list">
+              <li><strong>Gestion complète des clients</strong> : Ajouter, modifier, supprimer des fiches clients</li>
+              <li><strong>Suivi de la fidélité</strong> : Système de niveaux (Standard, Bronze, Argent, Or)</li>
+              <li><strong>Promotions automatiques</strong> : Attribution automatique d'une promotion -50% tous les 700€ dépensés</li>
+              <li><strong>Statistiques en temps réel</strong> : Dashboard avec métriques clés (nombre de clients, VIP, revenus, etc.)</li>
+              <li><strong>Cartes de fidélité imprimables</strong> : Génération automatique de cartes personnalisées</li>
+              <li><strong>Recherche et pagination</strong> : Filtrage et navigation dans la liste des clients</li>
+              <li><strong>Export des données</strong> : Téléchargement de la liste en format CSV et JSON</li>
+              <li><strong>Persistance des données</strong> : Sauvegarde locale via localStorage</li>
+              <li><strong>Interface luxueuse</strong> : Design moderne avec animations et effets visuels</li>
+            </ul>
+
+            <div class="alert alert-info alert-custom mt-4" role="alert">
+              <strong>💡 Cas d'usage réel :</strong><br>
+              Cette application pourrait être utilisée par un petit salon de coiffure indépendant pour digitaliser la gestion de sa clientèle, remplacer les carnets papier et automatiser les programmes de fidélité.
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="duration-title">
+        <h2 id="duration-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">⏱️</span>
+          Durée et niveau de difficulté
+        </h2>
+
+        <div class="row">
+          <div class="col-md-6">
+            <article class="card-custom">
+              <div class="card-body text-center">
+                <h3 class="text-primary mb-3">⏰ Durée estimée</h3>
+                <p class="display-4 fw-bold text-dark">35-50h</p>
+                <p class="text-muted">Soit environ <strong>1 à 2 semaines</strong> de formation intensive</p>
+                <hr>
+                <div class="text-start">
+                  <small class="d-block mb-1">📅 <strong>Planning suggéré :</strong></small>
+                  <small class="d-block">• Semaine 1 : Fondations (HTML/CSS/JS de base)</small>
+                  <small class="d-block">• Semaine 2 : Fonctionnalités avancées</small>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="card-custom">
+              <div class="card-body text-center">
+                <h3 class="text-warning-accessible mb-3">📊 Niveau de difficulté</h3>
+                <span class="difficulty-badge bg-warning text-dark">⭐⭐⭐⭐ Intermédiaire-Avancé</span>
+                <p class="mt-3 text-muted">Nécessite des bases solides en développement web</p>
+                <hr>
+                <div class="text-start">
+                  <small class="d-block mb-1"><strong>✅ Prérequis :</strong></small>
+                  <small class="d-block">• Bonne maîtrise HTML/CSS</small>
+                  <small class="d-block">• Bases solides JavaScript (ES6+)</small>
+                  <small class="d-block">• Notions de Bootstrap</small>
+                  <small class="d-block">• Compréhension du DOM</small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="tech-title">
+        <h2 id="tech-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">💻</span>
+          Technologies et outils requis
+        </h2>
+
+        <article class="card-custom">
+          <header class="card-header-custom">
+            🛠️ Stack technique imposée
+          </header>
+          <div class="card-body">
+            <div class="mb-4">
+              <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">Technologies obligatoires :</h3>
+              <span class="tech-badge tech-html">HTML5</span>
+              <span class="tech-badge tech-css">CSS3</span>
+              <span class="tech-badge tech-bootstrap">Bootstrap 5.3.0</span>
+              <span class="tech-badge tech-js">JavaScript (ES6+)</span>
+            </div>
+
+            <div class="highlight-box">
+              <strong>⚠️ IMPORTANT :</strong><br>
+              Vous devez créer l'application <strong>dans un seul fichier HTML</strong> (Single Page Application).<br>
+              Tout le CSS doit être dans une balise <code>&lt;style&gt;</code> et tout le JavaScript dans une balise <code>&lt;script&gt;</code>.
+            </div>
+
+            <h3 style="font-size: 1.2rem; margin-top: 2rem; margin-bottom: 1rem;">APIs et fonctionnalités JavaScript :</h3>
+            <ul class="feature-list">
+              <li><strong>localStorage</strong> : Persistance des données côté client</li>
+              <li><strong>Web Audio API</strong> : Sons de notification</li>
+              <li><strong>Print API</strong> : Impression des cartes de fidélité</li>
+              <li><strong>Date API</strong> : Gestion des dates et timestamps</li>
+              <li><strong>JSON</strong> : Sérialisation/désérialisation des données</li>
+              <li><strong>DOM Manipulation</strong> : Création dynamique d'éléments</li>
+              <li><strong>Event Delegation</strong> : Gestion optimisée des événements</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="steps-title">
+        <h2 id="steps-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">🎓</span>
+          Étapes de réalisation progressives
+        </h2>
+
+        <div class="alert alert-success alert-custom" role="alert">
+          <strong>📚 Approche pédagogique :</strong><br>
+          Le projet est découpé en étapes progressives pour faciliter l'apprentissage.<br>
+          Chaque étape doit être validée avant de passer à la suivante.
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              🏗️ PHASE 1 :<br>
+              Structure HTML et Design de base (6-8h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Créer la structure HTML5 sémantique complète</li>
+                  <li>Intégrer Bootstrap 5.3.0 via CDN</li>
+                  <li>Développer le système de variables CSS (couleurs, espacements, ombres)</li>
+                  <li>Créer le header avec logo et titre</li>
+                  <li>Concevoir le formulaire d'ajout de client (5 champs minimum)</li>
+                  <li>Créer une zone d'affichage pour les cartes clients</li>
+                  <li>Ajouter une section statistiques (tableau de bord)</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-primary me-2">HTML5 sémantique</span>
+                <span class="badge bg-primary me-2">Bootstrap Grid</span>
+                <span class="badge bg-primary me-2">CSS Variables</span>
+                <span class="badge bg-primary">Responsive Design</span>
+
+                <div class="alert alert-info mt-3 mb-0" role="alert">
+                  <strong>📝 Livrable :</strong><br>
+                  Page HTML statique avec mise en forme complète, sans JavaScript.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              ⚙️ PHASE 2 :<br>
+              JavaScript - Gestion de base des données (8-10h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Créer le modèle de données (structure d'un client)</li>
+                  <li>Implémenter un tableau <code>clients[]</code> pour stocker les données</li>
+                  <li>Coder la fonction <code>addClient()</code> pour ajouter un client</li>
+                  <li>Coder la fonction <code>renderClients()</code> pour afficher les cartes</li>
+                  <li>Ajouter la validation des champs du formulaire</li>
+                  <li>Implémenter la génération automatique d'ID unique</li>
+                  <li>Créer les fonctions <code>saveData()</code> et <code>loadData()</code> avec localStorage</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-success me-2">JavaScript ES6+</span>
+                <span class="badge bg-success me-2">localStorage API</span>
+                <span class="badge bg-success me-2">JSON</span>
+                <span class="badge bg-success">Template literals</span>
+
+                <div class="alert alert-warning mt-3 mb-0" role="alert">
+                  <strong>🎯 Critère de validation :</strong><br>
+                  Pouvoir ajouter un client, voir sa carte s'afficher et retrouver les données après rechargement de la page.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              ✏️ PHASE 3 :<br>
+              CRUD complet (6-8h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Implémenter la fonction <code>editClient(id)</code></li>
+                  <li>Ajouter un bouton "Modifier" sur chaque carte client</li>
+                  <li>Pré-remplir le formulaire avec les données du client à modifier</li>
+                  <li>Implémenter la fonction <code>deleteClient(id)</code> avec confirmation</li>
+                  <li>Ajouter un bouton "Supprimer" sur chaque carte</li>
+                  <li>Gérer l'état du formulaire (mode ajout vs mode édition)</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-info me-2">CRUD Operations</span>
+                <span class="badge bg-info me-2">Array Methods</span>
+                <span class="badge bg-info me-2">State Management</span>
+                <span class="badge bg-info">Event Handling</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              🏆 PHASE 4 :<br>
+              Système de fidélité et promotions (6-8h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Créer la fonction <code>getLoyaltyLevel(visits, spent)</code></li>
+                  <li>Définir 4 niveaux : Standard (⭐), Bronze (🥉), Argent (🥈), Or (🥇)</li>
+                  <li>Afficher un badge de niveau sur chaque carte client</li>
+                  <li>Implémenter le calcul automatique des promotions (1 promo / 700€)</li>
+                  <li>Ajouter un badge promo cliquable sur les cartes clients</li>
+                  <li>Créer la fonction <code>usePromotion(id)</code> pour décrémenter</li>
+                  <li>Ajouter une barre de progression de fidélité</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-warning text-dark me-2">Logique Métier</span>
+                <span class="badge bg-warning text-dark me-2">Calculs Conditionnels</span>
+                <span class="badge bg-warning text-dark me-2">UI Dynamic Updates</span>
+
+                <div class="highlight-box mt-3">
+                  <strong>💡 Règles métier :</strong>
+                  <ul class="mb-0">
+                    <li>Bronze : + de 5 visites ET + de 100€ dépensés</li>
+                    <li>Argent : + de 10 visites ET + de 250€ dépensés</li>
+                    <li>Or : + de 20 visites ET + de 500€ dépensés</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              📊 PHASE 5 :<br>
+              Statistiques et dashboard (4-6h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Créer la fonction <code>refreshStats()</code></li>
+                  <li>Calculer : Total clients, Clients VIP, Total visites, Revenus</li>
+                  <li>Calculer la fidélité moyenne (en %)</li>
+                  <li>Afficher ces statistiques dans le dashboard</li>
+                  <li>Mettre à jour les stats en temps réel après chaque action</li>
+                  <li>Créer un modal "Top 5 clients" (classement par dépenses)</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-danger me-2">Reduce Method</span>
+                <span class="badge bg-danger me-2">Filter & Sort</span>
+                <span class="badge bg-danger me-2">Data Aggregation</span>
+                <span class="badge bg-danger">Bootstrap Modals</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              🔍 PHASE 6 :<br>
+              Recherche et pagination (5-7h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Implémenter un champ de recherche en temps réel</li>
+                  <li>Filtrer par nom, prénom ou email</li>
+                  <li>Afficher le nombre de résultats trouvés</li>
+                  <li>Ajouter un système de pagination (6 clients par page)</li>
+                  <li>Créer les boutons "Précédent" et "Suivant"</li>
+                  <li>Afficher les numéros de pages cliquables</li>
+                  <li>Gérer l'affichage lors d'une recherche active</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-primary me-2">Array Slice</span>
+                <span class="badge bg-primary me-2">String Methods</span>
+                <span class="badge bg-primary me-2">Event Delegation</span>
+                <span class="badge bg-primary">State Management</span>
+
+                <div class="alert alert-info mt-3 mb-0" role="alert">
+                  <strong>⚠️ Défi technique :</strong><br>
+                  Les boutons de chaque carte doivent fonctionner sur toutes les pages (nécessite Event Delegation).
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              🖨️ PHASE 7 :<br>
+              Impression et Export (4-5h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Créer la fonction <code>loyaltyCardHTML(client)</code></li>
+                  <li>Générer une carte de fidélité avec les infos du client</li>
+                  <li>Implémenter <code>window.print()</code> pour l'impression</li>
+                  <li>Créer un CSS spécifique pour l'impression (<code>@media print</code>)</li>
+                  <li>Ajouter un bouton d'export CSV des clients</li>
+                  <li>Implémenter l'export JSON des données</li>
+                  <li>Ajouter une fonction d'import JSON</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-success me-2">Print API</span>
+                <span class="badge bg-success me-2">Blob & File API</span>
+                <span class="badge bg-success me-2">CSV Generation</span>
+                <span class="badge bg-success">@media print</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              🎨 PHASE 8 :<br>
+              Design avancé et animations (4-6h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Créer un thème visuel cohérent (palette de couleurs)</li>
+                  <li>Ajouter des dégradés (linear-gradient, radial-gradient)</li>
+                  <li>Implémenter des effets glassmorphism (backdrop-filter)</li>
+                  <li>Ajouter des animations CSS (@keyframes)</li>
+                  <li>Créer des effets de parallaxe en arrière-plan</li>
+                  <li>Ajouter des effets au survol (hover)</li>
+                  <li>Implémenter des transitions fluides</li>
+                  <li>Ajouter des animations de pluie (ciseaux qui tombent)</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-warning text-dark me-2">CSS Advanced</span>
+                <span class="badge bg-warning text-dark me-2">Animations</span>
+                <span class="badge bg-warning text-dark me-2">Glassmorphism</span>
+                <span class="badge bg-warning text-dark">Keyframes</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              🔐 PHASE 9 : Fonctionnalités bonus (3-5h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs optionnels :</h4>
+                <ul>
+                  <li>Système d'authentification simple (code PIN)</li>
+                  <li>Sons de notification avec Web Audio API</li>
+                  <li>Affichage de la date/heure en temps réel</li>
+                  <li>Mode sombre (Dark Mode)</li>
+                  <li>Bouton pour mettre en pause les animations</li>
+                  <li>Gestion des erreurs robuste (try/catch)</li>
+                  <li>Messages toast de confirmation</li>
+                </ul>
+
+                <h4 class="fw-bold text-warning-accessible mt-3 mb-2" style="font-size: 1rem;">Compétences développées :</h4>
+                <span class="badge bg-info me-2">Web Audio API</span>
+                <span class="badge bg-info me-2">Error Handling</span>
+                <span class="badge bg-info me-2">UX Enhancements</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <h3 class="timeline-header">
+              🧪 PHASE 10 :<br>
+              Tests et optimisation (2-4h)
+            </h3>
+            <div class="card-custom">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Objectifs :</h4>
+                <ul>
+                  <li>Tester tous les cas d'usage (ajout, modification, suppression)</li>
+                  <li>Vérifier la persistance des données (localStorage)</li>
+                  <li>Tester sur différents navigateurs (Chrome, Firefox, Safari)</li>
+                  <li>Vérifier la responsivité (mobile, tablette, desktop)</li>
+                  <li>Optimiser les performances (délégation d'événements)</li>
+                  <li>Valider le code HTML (W3C Validator)</li>
+                  <li>Corriger les bugs identifiés</li>
+                </ul>
+
+                <div class="alert alert-success mt-3 mb-0" role="alert">
+                  <strong>✅ Checklist finale :</strong><br>
+                  Tous les tests doivent être validés avant la livraison.
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================= -->
+<!-- Section : Maquette de la page -->
+<!-- ============================= -->
+<section id="maquette" style="margin-top: 60px; padding: 40px; margin-bottom: 40px; background: linear-gradient(135deg, #2b004f, #3d0070); border-radius: 20px; box-shadow: 0 0 25px rgba(255, 255, 255, 0.2); color: #fff; text-align: center;">
+  <h2 style="font-size: 2rem; margin-bottom: 30px; text-shadow: 0 0 10px #e29aff;">🎨 Maquette de la page</h2>
+  <p style="font-size: 1.1rem; margin-bottom: 40px; opacity: 0.9;">
+    Voici l’aperçu visuel de la maquette complète de l’application <strong>Salon de coiffure ND COLOR – Gestion clientèle</strong>,
+    présentée en trois parties pour illustrer la structure générale de la page et le rendu attendu.
+  </p>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;">
+    <!-- Image 1 -->
+    <div style="flex: 1 1 300px; max-width: 900px;">
+      <img src="maquette-partie-1.png" alt="Maquette partie 1" style="width: 100%; border-radius: 15px; box-shadow: 0 0 25px rgba(255, 255, 255, 0.3); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+    </div>
+
+    <!-- Image 2 -->
+    <div style="flex: 1 1 300px; max-width: 900px;">
+      <img src="maquette-partie-2.png" alt="Maquette partie 2" style="width: 100%; border-radius: 15px; box-shadow: 0 0 25px rgba(255, 255, 255, 0.3); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+    </div>
+
+    <!-- Image 3 -->
+    <div style="flex: 1 1 300px; max-width: 900px;">
+      <img src="maquette-partie-3.png" alt="Maquette partie 3" style="width: 100%; border-radius: 15px; box-shadow: 0 0 25px rgba(255, 255, 255, 0.3); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+    </div>
+  </div>
+</section>
+
+
+      <section aria-labelledby="specs-title">
+        <h2 id="specs-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">📋</span>
+          Spécifications fonctionnelles détaillées
+        </h2>
+
+        <article class="card-custom">
+          <header class="card-header-custom">
+            👤 Fiche client - Structure des données
+          </header>
+          <div class="card-body">
+            <p>Chaque client doit contenir les informations suivantes :</p>
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <caption class="visually-hidden">Structure des données d'une fiche client</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Champ</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Obligatoire</th>
+                    <th scope="col">Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>id</code></td>
+                    <td>Number</td>
+                    <td>✅ Oui</td>
+                    <td>Identifiant unique auto-généré</td>
+                  </tr>
+                  <tr>
+                    <td><code>prenom</code></td>
+                    <td>String</td>
+                    <td>✅ Oui</td>
+                    <td>Prénom du client</td>
+                  </tr>
+                  <tr>
+                    <td><code>nom</code></td>
+                    <td>String</td>
+                    <td>✅ Oui</td>
+                    <td>Nom de famille du client</td>
+                  </tr>
+                  <tr>
+                    <td><code>email</code></td>
+                    <td>String</td>
+                    <td>❌ Non</td>
+                    <td>Adresse mail</td>
+                  </tr>
+                  <tr>
+                    <td><code>phone</code></td>
+                    <td>String</td>
+                    <td>❌ Non</td>
+                    <td>Numéro de téléphone</td>
+                  </tr>
+                  <tr>
+                    <td><code>visits</code></td>
+                    <td>Number</td>
+                    <td>✅ Oui</td>
+                    <td>Nombre total de visites</td>
+                  </tr>
+                  <tr>
+                    <td><code>spent</code></td>
+                    <td>Number</td>
+                    <td>✅ Oui</td>
+                    <td>Montant total dépensé (en €)</td>
+                  </tr>
+                  <tr>
+                    <td><code>promoTotal</code></td>
+                    <td>Number</td>
+                    <td>✅ Oui</td>
+                    <td>Nombre de promotions gagnées</td>
+                  </tr>
+                  <tr>
+                    <td><code>promoUsed</code></td>
+                    <td>Number</td>
+                    <td>✅ Oui</td>
+                    <td>Nombre de promotions utilisées</td>
+                  </tr>
+                  <tr>
+                    <td><code>dateCreated</code></td>
+                    <td>String (ISO)</td>
+                    <td>✅ Oui</td>
+                    <td>Date de création de la fiche</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="highlight-box mt-4">
+              <strong>💡 Exemple de structure JSON :</strong>
+              <pre class="bg-dark text-light p-3 rounded mt-2 mb-0" style="overflow-x: auto;"><code>{
+  "id": 1,
+  "prenom": "Marie",
+  "nom": "Dupont",
+  "email": "marie.dupont@example.com",
+  "phone": "0612345678",
+  "visits": 15,
+  "spent": 875.50,
+  "promoTotal": 1,
+  "promoUsed": 0,
+  "dateCreated": "2025-01-15T10:30:00.000Z"
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-custom mt-4">
+          <header class="card-header-custom">
+            🎯 Fonctionnalités obligatoires
+          </header>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <h3 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">🔹 Gestion des clients</h3>
+                <ul class="feature-list">
+                  <li>Ajouter un nouveau client</li>
+                  <li>Modifier un client existant</li>
+                  <li>Supprimer un client (avec confirmation)</li>
+                  <li>Afficher tous les clients sous forme de cartes</li>
+                  <li>Incrémenter le nombre de visites (+1)</li>
+                  <li>Réinitialiser les visites à 0</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h3 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">🔹 Système de fidélité</h3>
+                <ul class="feature-list">
+                  <li>Calcul automatique du niveau (Or, Argent, Bronze, Standard)</li>
+                  <li>Badge visuel sur chaque carte client</li>
+                  <li>Barre de progression de fidélité</li>
+                  <li>Attribution automatique de promotions</li>
+                  <li>Décrémenter les promotions (-1 par clic)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <h3 class="fw-bold text-success mb-3" style="font-size: 1.1rem;">🔹 Recherche et navigation</h3>
+                <ul class="feature-list">
+                  <li>Recherche en temps réel (nom, prénom, adresse mail)</li>
+                  <li>Pagination (6 clients par page)</li>
+                  <li>Affichage du nombre de résultats</li>
+                  <li>Navigation page précédente/suivante</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h3 class="fw-bold text-warning-accessible mb-3" style="font-size: 1.1rem;">🔹 Statistiques</h3>
+                <ul class="feature-list">
+                  <li>Nombre total de clients</li>
+                  <li>Nombre de clients VIP</li>
+                  <li>Total des visites</li>
+                  <li>Fidélité moyenne (%)</li>
+                  <li>Revenus totaux</li>
+                  <li>Top 5 clients (classement)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <h3 class="fw-bold text-info mb-3" style="font-size: 1.1rem;">🔹 Impression & Export</h3>
+                <ul class="feature-list">
+                  <li>Génération de carte de fidélité</li>
+                  <li>Impression via navigateur</li>
+                  <li>Export CSV de la liste</li>
+                  <li>Export JSON des données</li>
+                  <li>Import JSON (restauration)</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h3 class="fw-bold text-danger mb-3" style="font-size: 1.1rem;">🔹 Persistance</h3>
+                <ul class="feature-list">
+                  <li>Sauvegarde automatique dans localStorage</li>
+                  <li>Chargement au démarrage</li>
+                  <li>Aucune perte de données au refresh</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="evaluation-title">
+        <h2 id="evaluation-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">✅</span>
+          Critères d'Évaluation et Notation
+        </h2>
+
+        <article class="card-custom">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <caption class="visually-hidden">Critères d'évaluation et notation du projet</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 40%">Critère</th>
+                    <th scope="col" style="width: 15%">Points</th>
+                    <th scope="col" style="width: 45%">Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Structure HTML5</strong></td>
+                    <td class="text-center"><span class="badge bg-primary">10 pts</span></td>
+                    <td>Sémantique, accessibilité, validation W3C</td>
+                  </tr>
+                  <tr>
+                    <td><strong>CSS et design</strong></td>
+                    <td class="text-center"><span class="badge bg-primary">15 pts</span></td>
+                    <td>Variables CSS, responsive, animations, cohérence visuelle</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fonctionnalités CRUD</strong></td>
+                    <td class="text-center"><span class="badge bg-success">20 pts</span></td>
+                    <td>Ajout, modification, suppression fonctionnels</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Système de fidélité</strong></td>
+                    <td class="text-center"><span class="badge bg-warning text-dark">15 pts</span></td>
+                    <td>Calcul correct des niveaux et promotions</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Recherche & pagination</strong></td>
+                    <td class="text-center"><span class="badge bg-info">10 pts</span></td>
+                    <td>Fonctionnement correct sur toutes les pages</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Statistiques</strong></td>
+                    <td class="text-center"><span class="badge bg-danger">10 pts</span></td>
+                    <td>Calculs corrects et mise à jour en temps réel</td>
+                  </tr>
+                  <tr>
+                    <td><strong>localStorage</strong></td>
+                    <td class="text-center"><span class="badge bg-secondary">10 pts</span></td>
+                    <td>Sauvegarde et chargement corrects</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Qualité du code</strong></td>
+                    <td class="text-center"><span class="badge bg-dark text-light">10 pts</span></td>
+                    <td>Lisibilité, commentaires, bonnes pratiques, Event Delegation</td>
+                  </tr>
+                  <tr class="table-active fw-bold">
+                    <td>TOTAL</td>
+                    <td class="text-center"><span class="badge bg-success">100 pts</span></td>
+                    <td>Note finale</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="alert alert-success alert-custom mt-4" role="alert">
+              <h3 class="fw-bold" style="font-size: 1.1rem;">📊 Barème de notation :</h3>
+              <ul class="mb-0">
+                <li><strong>90-100 pts :</strong> Excellent - Toutes les fonctionnalités + bonus</li>
+                <li><strong>75-89 pts :</strong> Très bien - Toutes les fonctionnalités majeures</li>
+                <li><strong>60-74 pts :</strong> Bien - Fonctionnalités essentielles opérationnelles</li>
+                <li><strong>&lt;60 pts :</strong> À améliorer - Fonctionnalités manquantes ou non fonctionnelles</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="advice-title">
+        <h2 id="advice-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">💡</span>
+          Conseils et bonnes pratiques
+        </h2>
+
+        <div class="row">
+          <div class="col-md-6">
+            <article class="card-custom">
+              <header class="card-header-custom">
+                ✅ À FAIRE
+              </header>
+              <div class="card-body">
+                <ul class="feature-list mb-0">
+                  <li>Commenter abondamment votre code</li>
+                  <li>Tester après chaque fonctionnalité</li>
+                  <li>Utiliser <code>console.log()</code> pour déboguer</li>
+                  <li>Valider le HTML avec W3C Validator</li>
+                  <li>Utiliser Event Delegation pour la pagination</li>
+                  <li>Sauvegarder régulièrement votre travail</li>
+                  <li>Créer des fonctions réutilisables</li>
+                  <li>Respecter la convention de nommage</li>
+                  <li>Gérer les cas d'erreur (try/catch)</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="card-custom">
+              <header class="card-header-custom">
+                ❌ À ÉVITER
+              </header>
+              <div class="card-body">
+                <ul class="feature-list mb-0">
+                  <li>Copier-coller sans comprendre</li>
+                  <li>Ignorer les erreurs de la console</li>
+                  <li>Créer des fonctions trop longues (&gt;50 lignes)</li>
+                  <li>Utiliser des noms de variables peu clairs</li>
+                  <li>Oublier la validation des champs</li>
+                  <li>Ne pas tester sur plusieurs navigateurs</li>
+                  <li>Négliger le responsive design</li>
+                  <li>Utiliser jQuery ou autres librairies non autorisées</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <article class="card-custom mt-4">
+          <header class="card-header-custom">
+            📚 Ressources recommandées
+          </header>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <h3 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Documentation Officielle</h3>
+                <ul>
+                  <li><a href="https://developer.mozilla.org/fr/" target="_blank" rel="noopener noreferrer">MDN Web Docs (JavaScript)</a></li>
+                  <li><a href="https://getbootstrap.com/docs/5.3/" target="_blank" rel="noopener noreferrer">Bootstrap 5.3 Documentation</a></li>
+                  <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer">W3Schools (HTML/CSS)</a></li>
+                  <li><a href="https://developer.mozilla.org/fr/docs/Web/API/Window/localStorage" target="_blank" rel="noopener noreferrer">localStorage API</a></li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h3 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">Outils Utiles</h3>
+                <ul>
+                  <li><a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C HTML Validator</a></li>
+                  <li><a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener noreferrer">W3C CSS Validator</a></li>
+                  <li>DevTools du navigateur (F12)</li>
+                  <li>Visual Studio Code (éditeur recommandé)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="deliverables-title">
+        <h2 id="deliverables-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">📦</span>
+          Livrables attendus
+        </h2>
+
+        <article class="card-custom">
+          <div class="card-body">
+            <h3 class="text-primary mb-3" style="font-size: 1.2rem;">À remettre au formateur :</h3>
+            
+            <div class="alert alert-warning alert-custom" role="alert">
+              <h4 class="fw-bold mb-3" style="font-size: 1.1rem;">📄 Fichier unique obligatoire :</h4>
+              <ul class="mb-0">
+                <li><strong>index.html</strong> (fichier unique contenant HTML, CSS et JavaScript)</li>
+                <li>Taille maximale : Aucune limite (généralement 2000-3000 lignes)</li>
+                <li>Nom du fichier : <code>nom-prenom-salon-coiffure.html</code></li>
+              </ul>
+            </div>
+
+            <div class="alert alert-info alert-custom mt-3" role="alert">
+              <h4 class="fw-bold mb-3" style="font-size: 1.1rem;">📝 Documentation optionnelle mais recommandée :</h4>
+              <ul class="mb-0">
+                <li>README.md expliquant votre démarche</li>
+                <li>Captures d'écran de l'application</li>
+                <li>Liste des difficultés rencontrées et solutions trouvées</li>
+                <li>Temps réel passé sur chaque phase</li>
+              </ul>
+            </div>
+
+            <div class="highlight-box mt-4">
+              <strong>✅ Checklist avant remise :</strong>
+              <ul class="mb-0">
+                <li>✓ Toutes les fonctionnalités essentielles fonctionnent</li>
+                <li>✓ Aucune erreur dans la console</li>
+                <li>✓ L'application fonctionne après rechargement</li>
+                <li>✓ Responsive sur mobile, tablette et desktop</li>
+                <li>✓ Code indenté et commenté</li>
+                <li>✓ HTML validé par W3C Validator</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+
+      <section aria-labelledby="bonus-title">
+        <h2 id="bonus-title" class="section-title">
+          <span class="icon-box" aria-hidden="true">🚀</span>
+          Extensions possibles (Bonus)
+        </h2>
+
+        <article class="card-custom">
+          <div class="card-body">
+            <p class="lead">Pour les stagiaires avancés qui finissent en avance, voici des améliorations supplémentaires :</p>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <h3 class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">🎨 Design et UX</h3>
+                <ul class="feature-list">
+                  <li>Mode sombre (dark mode) avec toggle</li>
+                  <li>Thèmes de couleurs personnalisables</li>
+                  <li>Animations de particules en arrière-plan</li>
+                  <li>Transitions entre les pages</li>
+                  <li>Skeleton loaders pendant le chargement</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h3 class="fw-bold text-success mb-3" style="font-size: 1.1rem;">⚙️ Fonctionnalités</h3>
+                <ul class="feature-list">
+                  <li>Tri des clients (par nom, date, dépenses)</li>
+                  <li>Filtres avancés (niveau VIP, promotions dispo)</li>
+                  <li>Graphiques de statistiques (Chart.js)</li>
+                  <li>Historique des visites par client</li>
+                  <li>Système de tags/catégories</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <h3 class="fw-bold text-warning-accessible mb-3" style="font-size: 1.1rem;">🔐 Sécurité</h3>
+                <ul class="feature-list">
+                  <li>Authentification multi-utilisateurs</li>
+                  <li>Chiffrement des données sensibles</li>
+                  <li>Logs d'activité</li>
+                  <li>Sauvegarde automatique cloud (Firebase)</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h3 class="fw-bold text-info mb-3" style="font-size: 1.1rem;">📱 Mobile</h3>
+                <ul class="feature-list">
+                  <li>PWA (Progressive Web App)</li>
+                  <li>Installation sur l'écran d'accueil</li>
+                  <li>Mode offline</li>
+                  <li>Notifications push</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="alert alert-success alert-custom mt-5 text-center" role="alert">
+        <h3 class="fw-bold mb-3" style="font-size: 1.5rem;">🎓 Bonne découverte de ce nouveau projet à tous les stagiaires !</h3>
+        <p class="mb-0">
+          Ce projet est une excellente opportunité d'apprendre et de pratiquer les fondamentaux du développement web moderne.<br>
+          N'hésitez pas à poser des questions à votre formateur et à vous entraider entre stagiaires si vous prenez la sage décision de refaire ce projet.
+        </p>
+        <hr class="my-4">
+        <p class="mb-0"><strong>💪 Vous êtes capables de comprendre et de réussir à réaliser ce projet en autonomie !</strong></p>
+        <p>Passons à la migration vers PHP PDO sans plus attendre</p>
+      </div>
+
+    </main>
+  </div>
+
+  <button id="scrollTopBtn" 
+          title="Retour en haut" 
+          aria-label="Bouton pour revenir en haut de la page">
+    ⬆
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+  window.addEventListener("scroll", () => {
+    if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+      scrollTopBtn.classList.add("show");
+    } else {
+      scrollTopBtn.classList.remove("show");
+    }
+  });
+
+  scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+</body>
+</html>
